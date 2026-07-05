@@ -10,6 +10,8 @@ class BookingSerializer(serializers.ModelSerializer):
     class Meta:
         model = Booking
         fields = '__all__'
+        read_only_fields = ['ticket_code']
+
 
     def validate(self, data):
         event = data['event']
